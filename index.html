@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Only For Teju ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp 8s ease-in infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        bottom: 110vh;
+        opacity: 0;
+        transform: translateX(80px) rotate(360deg);
+    }
+}
+
+/* CELEBRATION CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #f0f;
+    top: -10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10px;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(720deg);
+    }
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* CARD */
+.card {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    animation: slideIn 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.08) 0%, rgba(255, 105, 180, 0.08) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.active {
+    display: flex;
+}
+
+/* TYPOGRAPHY */
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 10px 0;
+    max-width: 100%;
+}
+
+/* ROUND PHOTO FRAME (for photo 1 and 2) */
+.photo-frame {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PHOTO 1 - teju1.jpeg (intro and celebration) */
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+/* PHOTO 2 - teju2.jpeg */
+.photo-frame.photo-2 img {
+    object-fit: cover;
+    object-position: 50% 25%;
+    transform: scale(1.25);
+}
+
+/* SQUARE PHOTO FRAME (for photo 3 - couple photo) */
+.photo-frame-square {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.photo-frame-square img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* BUTTONS */
+button {
+    margin: 10px 5px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.yesBtn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+}
+
+.yesBtn:active {
+    transform: scale(0.97);
+}
+
+.noBtn {
+    background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+    color: #666;
+    position: absolute;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    touch-action: none;
+}
+
+/* INPUT */
+input {
+    padding: 13px 20px;
+    border-radius: 30px;
+    border: 2px solid #ddd;
+    margin: 15px 0;
+    font-size: 16px;
+    width: 100%;
+    max-width: 280px;
+    transition: all 0.3s;
+    outline: none;
+}
+
+input:focus {
+    border-color: #f5576c;
+    box-shadow: 0 0 15px rgba(245, 87, 108, 0.2);
+}
+
+/* REASONS GRID */
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 280px;
+    overflow-y: auto;
+    margin-top: 15px;
+    padding: 5px;
+    width: 100%;
+}
+
+.reasons-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.reasons-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.reasons-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 10px;
+}
+
+.reason-box {
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 100%);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+/* COUNTDOWN */
+#countdown {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* HEARTBEAT ANIMATION */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.heartbeat {
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+}
+
+/* DECORATIVE HEARTS */
+.corner-heart {
+    position: absolute;
+    font-size: 35px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.corner-heart.top-left {
+    top: 15px;
+    left: 15px;
+}
+
+.corner-heart.top-right {
+    top: 15px;
+    right: 15px;
+}
+
+.corner-heart.bottom-left {
+    bottom: 15px;
+    left: 15px;
+}
+
+.corner-heart.bottom-right {
+    bottom: 15px;
+    right: 15px;
+}
+
+/* CELEBRATION PAGE SPECIAL EFFECTS */
+.celebration-hearts {
+    position: fixed;
+    font-size: 30px;
+    animation: celebrationFloat 3s ease-out forwards;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@keyframes celebrationFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-100px) scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0.5);
+    }
+}
+
+/* GLOWING TEXT */
+.glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(245, 87, 108, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(245, 87, 108, 0.8), 0 0 30px rgba(245, 87, 108, 0.6);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .card {
+        padding: 25px 20px;
+        border-radius: 20px;
+        min-height: 450px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    p {
+        font-size: 15px;
+    }
+    
+    .photo-frame {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .photo-frame-square {
+        width: 180px;
+        height: 180px;
+        border-radius: 15px;
+    }
+    
+    button {
+        padding: 12px 25px;
+        font-size: 15px;
+        margin: 8px 4px;
+    }
+    
+    input {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+    
+    .reasons-grid {
+        gap: 8px;
+        max-height: 250px;
+    }
+    
+    .reason-box {
+        padding: 8px;
+        font-size: 12px;
+    }
+    
+    #countdown {
+        font-size: 20px;
+    }
+    
+    .corner-heart {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        padding: 20px 15px;
+    }
+    
+    h1 {
+        font-size: 20px;
+    }
+    
+    p {
+        font-size: 14px;
+    }
+    
+    .photo-frame {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .photo-frame-square {
+        width: 160px;
+        height: 160px;
+        border-radius: 12px;
+    }
+    
+    button {
+        padding: 11px 22px;
+        font-size: 14px;
+    }
+}
+
+/* TABLET AND LAPTOP */
+@media (min-width: 768px) {
+    .card {
+        padding: 40px 35px;
+        min-height: 550px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    p {
+        font-size: 17px;
+    }
+    
+    .photo-frame {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .photo-frame-square {
+        width: 220px;
+        height: 220px;
+        border-radius: 25px;
+    }
+    
+    button {
+        padding: 14px 35px;
+        font-size: 17px;
+    }
+    
+    .reasons-grid {
+        max-height: 320px;
+        gap: 12px;
+    }
+    
+    .reason-box {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    #countdown {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- DECORATIVE CORNER HEARTS -->
+    <div class="corner-heart top-left">💖</div>
+    <div class="corner-heart top-right">💖</div>
+    <div class="corner-heart bottom-left">💖</div>
+    <div class="corner-heart bottom-right">💖</div>
+
+    <!-- PAGE 1: PASSWORD -->
+    <div class="card active" id="p1">
+        <h1>Private Access 💕</h1>
+        <p>Enter the nickname I call you</p>
+        <input type="password" id="pass" placeholder="Enter nickname...">
+        <button class="yesBtn" onclick="checkPass()">Unlock My Heart</button>
+    </div>
+
+    <!-- PAGE 2: INTRO -->
+    <div class="card" id="p2">
+        <div class="photo-frame photo-1">
+            <img src="teju1.jpeg" alt="Teju">
+        </div>
+        <h1>Hi Teju 💖</h1>
+        <p>This is not just a website. This is my heart in code. Every pixel here beats for you.</p>
+        <button class="yesBtn" onclick="next(3)">Continue</button>
+    </div>
+
+    <!-- PAGE 3: LETTER -->
+    <div class="card" id="p3">
+        <h1>A Letter For You 💌</h1>
+        <p id="letter" style="min-height: 100px;"></p>
+        <button class="yesBtn" onclick="next(4)">Next</button>
+    </div>
+
+    <!-- PAGE 4: SHAYARI -->
+    <div class="card" id="p4">
+        <h1>For You 🌹</h1>
+        <p style="font-style: italic; font-size: 17px; line-height: 1.9;">
+            Na sirf haathon ka, na sirf baaton ka saath ho,<br>
+            Yeh rishta toh rooh se rooh tak ka ehsaas ho.<br>
+            Dooriyan chahe kitni bhi koshish kar lein,<br>
+            <strong>Par mera forever sirf tumhare paas ho ❤️</strong>
+        </p>
+        <button class="yesBtn" onclick="next(5)">Next</button>
+    </div>
+
+    <!-- PAGE 5: PHOTO -->
+    <div class="card" id="p5">
+        <div class="photo-frame photo-2">
+            <img src="teju2.jpeg" alt="Teju">
+        </div>
+        <h1>Your Smile 😍</h1>
+        <p>This smile feels like home. It's my favorite view in the entire world.</p>
+        <button class="yesBtn" onclick="next(6)">Next</button>
+    </div>
+
+    <!-- PAGE 6: CHANGED -->
+    <div class="card" id="p6">
+        <h1>You Changed Me 💖</h1>
+        <p>Before you, I was just living. After you, I started feeling. You taught me what it means to truly care about someone.</p>
+        <button class="yesBtn" onclick="next(7)">Next</button>
+    </div>
+
+    <!-- PAGE 7: PHOTO (COUPLE PHOTO - SQUARE FRAME) -->
+    <div class="card" id="p7">
+        <div class="photo-frame-square">
+            <img src="teju3.jpeg" alt="Our Memory">
+        </div>
+        <h1>Our Memory 🌙</h1>
+        <p>Distance cannot touch what we feel. Our hearts beat in sync, no matter how far apart we are.</p>
+        <button class="yesBtn" onclick="next(8)">Next</button>
+    </div>
+
+    <!-- PAGE 8: QUESTION (NO BUTTON REMOVED) -->
+    <div class="card" id="p8">
+        <h1>If life gets hard…</h1>
+        <p style="font-size: 18px; margin: 20px 0;">Can I be your safe place? Your shoulder to cry on? Your reason to smile?</p>
+        <button class="yesBtn" onclick="next(9)">Yes, Always ❤️</button>
+    </div>
+
+    <!-- PAGE 9: COUNTDOWN -->
+    <div class="card" id="p9">
+        <h1>Since We Met ❤️</h1>
+        <p id="countdown"></p>
+        <p style="margin-top: 15px;">And every single day has been a blessing.</p>
+        <button class="yesBtn" onclick="next(10)">Next</button>
+    </div>
+
+    <!-- PAGE 10: REASONS -->
+    <div class="card" id="p10">
+        <h1>25 Reasons I Love You ❤️</h1>
+        <div class="reasons-grid" id="reasons"></div>
+        <button class="yesBtn" onclick="next(11)">Next</button>
+    </div>
+
+    <!-- PAGE 11: MUSIC -->
+    <div class="card" id="p11">
+        <h1>Close Your Eyes 🎵</h1>
+        <p>Listen to this song and feel my love for you...</p>
+        <audio id="music" src="love.mp3"></audio>
+        <button class="yesBtn" onclick="playMusic()" id="musicBtn">▶ Play Song</button>
+        <button class="yesBtn" onclick="next(12)">Next</button>
+    </div>
+
+    <!-- PAGE 12: PROMISE -->
+    <div class="card" id="p12">
+        <h1>My Promise 💖</h1>
+        <p style="font-size: 17px; line-height: 1.8;">I promise to choose you even on difficult days. I promise to stand by you through thick and thin. I promise to make you smile, to protect your heart, and to love you endlessly.</p>
+        <button class="yesBtn" onclick="next(13)">Next</button>
+    </div>
+
+    <!-- PAGE 13: FINAL QUESTION BEFORE VALENTINE (NO BUTTON REMOVED) -->
+    <div class="card" id="p13">
+        <h1>One Last Question... 💭</h1>
+        <p style="font-size: 18px; line-height: 1.9; margin: 20px 0;">
+            Do you believe in us? In our story? In the magic we create together?
+        </p>
+        <p style="font-size: 16px; color: #666; margin-top: 15px;">
+            Because I do. With all my heart. ❤️
+        </p>
+        <button class="yesBtn" onclick="next(14)" style="margin-top: 15px;">Yes, I Believe ✨</button>
+    </div>
+
+    <!-- PAGE 14: VALENTINE PROPOSAL -->
+    <div class="card" id="p14">
+        <h1 class="pulse">Teju, will you be my Valentine? 🌹</h1>
+        <p style="font-size: 17px; margin: 20px 0;">
+            Make me the happiest person alive...<br>
+            Say yes, and let's write our forever together.
+        </p>
+        <div style="margin: 20px 0;">
+            <span class="heartbeat" style="font-size: 40px;">💖</span>
+        </div>
+        <button class="yesBtn" onclick="celebrate()" style="font-size: 18px; padding: 15px 38px; margin-top: 10px;">Yes, I Will! ❤️</button>
+        <button class="noBtn" id="moveNo3">No</button>
+    </div>
+
+    <!-- PAGE 15: CELEBRATION -->
+    <div class="card" id="p15">
+        <div class="photo-frame photo-1">
+            <img src="teju1.jpeg" alt="Teju">
+        </div>
+        <h1 class="glow" style="font-size: 32px; margin-bottom: 10px;">YESSS! 💖✨🎉</h1>
+        <h2 style="font-size: 20px; color: #f5576c; margin-bottom: 15px;">You said YES!</h2>
+        <p style="font-size: 18px; line-height: 1.9;">
+            <strong>Sanket is the luckiest man alive!</strong><br><br>
+            You just made his heart explode with joy! 💕<br><br>
+            From this moment on, every day is Valentine's Day with you.<br><br>
+            Thank you for choosing us, for believing in our love, and for being the most amazing person in my world. 🌟<br><br>
+            <em style="color: #f5576c; font-size: 20px;">I love you, Teju. Forever and always. ❤️</em>
+        </p>
+        <div style="margin-top: 20px;">
+            <span style="font-size: 30px;">💑 💕 ✨ 🌹 💖</span>
+        </div>
+        <p style="font-size: 14px; color: #888; margin-top: 25px; font-style: italic;">
+            "You are my today and all of my tomorrows." - Leo Christopher
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+// CONFIGURATION
+const password = "teju";
+const startDate = new Date("2024-01-01");
+
+// FLOATING HEARTS
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+    heart.style.fontSize = (Math.random() * 8 + 18) + 'px';
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+// Create hearts continuously
+setInterval(createHeart, 600);
+
+// CELEBRATION CONFETTI
+function createConfetti() {
+    const colors = ['#ff0066', '#ff6b9d', '#ffc0cb', '#ff1493', '#ff69b4', '#ffb6c1'];
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => {
+        confetti.remove();
+    }, 5000);
+}
+
+// CELEBRATION HEARTS BURST
+function createCelebrationHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'celebration-hearts';
+    heart.innerHTML = ['❤️', '💕', '💖', '💗', '💓', '💝'][Math.floor(Math.random() * 6)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.top = Math.random() * 100 + '%';
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+}
+
+// PASSWORD CHECK
+function checkPass() {
+    const input = document.getElementById("pass");
+    if (input.value.toLowerCase().trim() === password) {
+        next(2);
+        setTimeout(typeLetter, 300);
+    } else {
+        alert("Wrong nickname 😜 Try again, my love!");
+        input.value = '';
+        input.focus();
+    }
+}
+
+// Allow Enter key to submit password
+document.getElementById("pass").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkPass();
+    }
+});
+
+// PAGE NAVIGATION
+function next(n) {
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+    document.getElementById("p" + n).classList.add("active");
+    window.scrollTo(0, 0);
+    
+    // Initialize No button for page 14 (Valentine proposal)
+    if (n === 14) {
+        setTimeout(initNoBtn3, 100);
+    }
+}
+
+// CELEBRATION FUNCTION
+function celebrate() {
+    next(15);
+    
+    // Create confetti explosion
+    for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+            createConfetti();
+        }, i * 30);
+    }
+    
+    // Create heart burst
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            createCelebrationHeart();
+        }, i * 100);
+    }
+    
+    // Continue celebration for 5 seconds
+    const celebrationInterval = setInterval(() => {
+        createConfetti();
+        createCelebrationHeart();
+    }, 200);
+    
+    setTimeout(() => {
+        clearInterval(celebrationInterval);
+    }, 5000);
+}
+
+// LETTER TYPING EFFECT
+const text = "From the day you entered my life, everything changed. You became my calm, my happiness, my favorite thought before sleeping. You are the reason I believe in love.";
+let i = 0;
+function typeLetter() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeLetter, 40);
+    }
+}
+
+// COUNTDOWN
+function updateCountdown() {
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const countdownEl = document.getElementById("countdown");
+    if (days >= 365) {
+        countdownEl.innerHTML = "365+ days of loving you ❤️";
+    } else {
+        countdownEl.innerHTML = days + " days of loving you ❤️";
+    }
+}
+updateCountdown();
+setInterval(updateCountdown, 60000); // Update every minute
+
+// REASONS
+const reasons = [
+    "Your smile", "Your eyes", "Your laugh", "Your kindness", "Your care",
+    "Your voice", "Your patience", "Your honesty", "Your hugs",
+    "Your madness", "Your support", "Your confidence", "Your heart", "Your energy",
+    "Your positivity", "Your beauty", "Your intelligence", "Your comfort",
+    "Your presence", "Your texts", "Your late night talks", "Your strength",
+    "Your warmth", "Everything about you"
+];
+
+const grid = document.getElementById("reasons");
+reasons.forEach(r => {
+    const box = document.createElement("div");
+    box.className = "reason-box";
+    box.innerText = r;
+    grid.appendChild(box);
+});
+
+// MUSIC PLAYER
+let musicPlaying = false;
+function playMusic() {
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+    
+    if (music.paused) {
+        music.play().then(() => {
+            musicPlaying = true;
+            btn.innerHTML = "⏸ Pause Song";
+        }).catch(err => {
+            alert("Could not play the audio. Please make sure love.mp3 is in the same folder.");
+        });
+    } else {
+        music.pause();
+        musicPlaying = false;
+        btn.innerHTML = "▶ Play Our Song";
+    }
+}
+
+// MOVING NO BUTTON (Only for page 14 - Valentine proposal)
+function moveButton(btn) {
+    const card = btn.parentElement;
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    
+    const maxX = card.clientWidth - btn.offsetWidth - 30;
+    const maxY = card.clientHeight - btn.offsetHeight - 30;
+    
+    let randomX = Math.floor(Math.random() * maxX);
+    let randomY = Math.floor(Math.random() * maxY);
+    
+    // Ensure minimum distance from current position
+    randomX = Math.max(20, randomX);
+    randomY = Math.max(20, randomY);
+    
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+
+// Initialize No button for page 14 (Valentine proposal)
+function initNoBtn3() {
+    const noBtn3 = document.getElementById("moveNo3");
+    if (noBtn3) {
+        // Mouse events
+        noBtn3.addEventListener("mouseover", function() {
+            moveButton(this);
+        });
+        
+        // Touch events for mobile
+        noBtn3.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moveButton(this);
+        });
+        
+        // Click events (backup)
+        noBtn3.addEventListener("click", function(e) {
+            e.preventDefault();
+            moveButton(this);
+        });
+        
+        // Initialize position
+        setTimeout(() => moveButton(noBtn3), 100);
+    }
+}
+
+// Prevent zoom on double tap (mobile)
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function(e) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+    }
+    lastTouchEnd = now;
+}, false);
+
+</script>
+
+</body>
+</html>
